@@ -359,6 +359,7 @@ label[for="listing-toggle"]::before {
 #listing .results .action-card__industry,
 #listing .results .action-card__local,
 #listing .results .action-card__duration,
+#listing .results .action-card__manual_duration,
 #listing .results .action-card__participant-count,
 #listing .results .action-card__bargaining-unit-size,
 #listing .results .action-card__source-label,
@@ -385,6 +386,7 @@ label[for="listing-toggle"]::before {
 .action-card__industry,
 .action-card__local,
 .action-card__duration,
+.action-card__manual_duration,
 .action-card__participant-count,
 .action-card__bargaining-unit-size,
 .action-card__location-label,
@@ -392,6 +394,10 @@ label[for="listing-toggle"]::before {
 .action-card__demands,
 .action-card__notes {
   grid-column: span 4;
+}
+
+.action-card__duration:has(+ .action-card__manual_duration) {
+  display: none;
 }
 
 .action-card__location {

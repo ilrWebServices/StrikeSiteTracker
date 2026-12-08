@@ -19,7 +19,7 @@ async function main() {
 
   const locations = await apiSql(`
     select l.id, l.Action, l.Latitude, l.Longitude, l.Address, l.City, l.State, l.Zip,
-      a.Employer, a.Labor_Organization, date(a.Start_date, 'unixepoch') as Start_date, date(a.End_date, 'unixepoch') as End_date, a.Authorized, a.Action_type, a.Industry, a.Worker_demands, a.Local, a.Duration, a.Approximate_Number_of_Participants, a.Bargaining_Unit_Size, a.Notes
+      a.Employer, a.Labor_Organization, date(a.Start_date, 'unixepoch') as Start_date, date(a.End_date, 'unixepoch') as End_date, a.Authorized, a.Action_type, a.Industry, a.Worker_demands, a.Local, a.Duration, a.Manual_Duration, a.Approximate_Number_of_Participants, a.Bargaining_Unit_Size, a.Notes
     from Locations l inner join Actions a on a.id = l.Action
     where a.Display = 1
       and (l.Latitude != '' and l.Longitude != '')
@@ -47,6 +47,7 @@ async function main() {
         Worker_demands: location.fields.Worker_demands ? JSON.parse(location.fields.Worker_demands) : [],
         Local: location.fields.Local,
         Duration: location.fields.Duration,
+        Manual_Duration: location.fields.Manual_Duration,
         Approximate_Number_of_Participants: location.fields.Approximate_Number_of_Participants,
         Bargaining_Unit_Size: location.fields.Bargaining_Unit_Size,
         Notes: location.fields.Notes,
@@ -92,6 +93,7 @@ async function main() {
     'End Date',
     'Duration Amount',
     'Duration Unit', // Hard code to 'days'
+    'Manual Duration',
     'Strike or Protest',
     'Authorized',
     'Worker Demands',
@@ -121,6 +123,7 @@ async function main() {
       action.End_date,
       action.Duration,
       'days',
+      action.Manual_Duration,
       action.Action_type,
       action.Authorized,
       action.Worker_demands.join(';'),

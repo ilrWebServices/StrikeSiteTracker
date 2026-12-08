@@ -113,16 +113,18 @@
       }
 
       if (form_data.get('duration')) {
+        const duration = action.Manual_Duration ? action.Manual_Duration : action.Duration;
+
         conditions.duration = (() => {
           switch (form_data.get('duration')) {
             case '1 day or less':
-              return action.Duration && action.Duration <= 1;
+              return duration && duration <= 1;
             case '2-7 days':
-              return action.Duration >= 2 && action.Duration <= 7;
+              return duration >= 2 && duration <= 7;
             case '8-30 days':
-              return action.Duration >= 8 && action.Duration <= 30;
+              return duration >= 8 && duration <= 30;
             case '31+ days':
-              return action.Duration >= 31;
+              return duration >= 31;
             default:
               return false;
           }
@@ -416,6 +418,7 @@
         ${action.End_date ? `<div class="action-card__end-date"><strong>End:</strong> ${action.End_date}</div>` : ''}
         ${action.Action_type ? `<div class="action-card__type"><strong>Action type:</strong> ${action.Action_type}</div>` : ''}
         ${action.Duration ? `<div class="action-card__duration"><strong>Duration:</strong> ${action.Duration} day${action.Duration > 1 ? 's' : ''}</div>` : ''}
+        ${action.Manual_Duration ? `<div class="action-card__manual_duration"><strong>Duration:</strong> ${action.Manual_Duration} day${action.Manual_Duration > 1 ? 's' : ''}</div>` : ''}
         ${action.Authorized ? `<div class="action-card__authorized"><strong>Authorized:</strong> ${action.Authorized === 'Y' ? 'Yes' : 'No'}</div>` : ''}
         <div class="action-card__demands"><strong>Worker demands:</strong> ${action.Worker_demands.map(demand => `<span class="action-card__demand">${demand}</span>`).join(' • ')}</div>
 
